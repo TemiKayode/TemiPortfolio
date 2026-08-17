@@ -21,15 +21,15 @@ export function ModeToggle() {
           <span className="sr-only">Toggle theme</span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
+      <DropdownMenuContent align="end" className="font-mono text-sm">
         <DropdownMenuItem onClick={() => setTheme("light")}>
-          Light
+          --light
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => setTheme("dark")}>
-          Dark
+          --dark
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => setTheme("system")}>
-          System
+          --system
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

@@ -1,8 +1,9 @@
 
 import React, { useState, useMemo } from 'react';
-import { ExternalLink, Github, Truck, Search, Zap, Wallet, Package, MessageSquare, School, Trophy, Bot, Hotel, TrendingUp, Shield, Globe, Activity, Lock, Fingerprint, Box, MessageCircle, ShieldCheck, Gauge, FileSearch, Gamepad2 } from 'lucide-react';
+import { ExternalLink, Github, Truck, Search, Zap, Wallet, Package, MessageSquare, School, Trophy, Bot, Hotel, TrendingUp, Shield, Globe, Activity, Lock, Fingerprint, Box, MessageCircle, ShieldCheck, Gauge, FileSearch, Gamepad2, Radar, History, ShoppingBag, ClipboardList } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import TerminalWindow from './TerminalWindow';
 import ordaLogo from '../assets/logoo.png';
 import africaLiveEyeImg from '../assets/africa-live-eye.png';
 
@@ -10,7 +11,76 @@ import africaLiveEyeImg from '../assets/africa-live-eye.png';
 const Projects = () => {
   const allProjects = [
     {
+      id: 'parallax',
+      file: 'parallax.rs',
+      title: 'PARALLAX — Cross-Venue Prediction-Market Arbitrage Engine',
+      description: 'A cross-venue, event-driven statistical arbitrage engine for prediction markets, written in Rust with #![forbid(unsafe_code)] on every crate. Watches Kalshi and Polymarket for cross-venue mispricing and runs market-making, stat-arb, and liquidity-sniping strategies through a fail-closed risk gate — 244 Rust tests passing, with a live dashboard streaming real quotes from both venues.',
+      image: null,
+      firstLetter: 'P',
+      technologies: ['Rust', 'Kalshi API', 'Polymarket API', 'Event-Driven Architecture', 'Risk Engine', 'WebSockets'],
+      status: 'Completed',
+      role: 'Systems Engineer',
+      category: 'Backend',
+      icon: Radar,
+      challenges: 'A fail-closed risk gate that can only veto trades, deterministic cross-venue order book consolidation, and a fee-aware backtest that charges real published taker fees instead of idealising them to zero',
+      outcomes: '244 Rust tests and 15 Python tests passing with zero clippy warnings; live dashboard streaming real quotes from two prediction-market venues simultaneously',
+      github: 'https://github.com/TemiKayode/parallax',
+      demo: null
+    },
+    {
+      id: 'parallax-px',
+      file: 'parallax_px.rs',
+      title: 'Parallax-PX — Deterministic Replay Research Harness',
+      description: 'Research engine and deterministic replay harness for TWAP-settled crypto prediction markets on Polymarket, with zero dependencies beyond the Rust standard library — built for honest measurement of trading strategies, not to fake a working one.',
+      image: null,
+      firstLetter: 'P',
+      technologies: ['Rust', 'Polymarket', 'Backtesting', 'TWAP', 'Deterministic Simulation'],
+      status: 'Completed',
+      role: 'Research Engineer',
+      category: 'Backend',
+      icon: History,
+      challenges: 'Producing deterministic, reproducible replays of TWAP-settled markets with zero external dependencies, to keep strategy measurement honest rather than optimistic',
+      outcomes: 'A standalone replay harness that the companion PARALLAX engine uses for offline strategy calibration',
+      github: 'https://github.com/TemiKayode/parallax-px',
+      demo: null
+    },
+    {
+      id: 'pheran',
+      file: 'pheran.html',
+      title: 'PHERAN — Luxury Fashion E-Commerce Storefront',
+      description: 'A full-storefront e-commerce prototype for PHERAN, a luxury Nigerian fashion label based in Ibadan — handcrafted gowns, co-ord sets, and bespoke pieces for the modern African woman.',
+      image: null,
+      firstLetter: 'P',
+      technologies: ['HTML', 'CSS', 'JavaScript', 'E-Commerce', 'Responsive Design'],
+      status: 'Completed',
+      role: 'Frontend Developer',
+      category: 'Frontend',
+      icon: ShoppingBag,
+      challenges: 'Building a storefront that reads as luxury and bespoke rather than templated, on a lean vanilla stack',
+      outcomes: 'Live storefront prototype at pheran.ng showcasing the label\'s handcrafted collections',
+      github: 'https://github.com/TemiKayode/pheran',
+      demo: 'https://pheran.ng'
+    },
+    {
+      id: 'blueprint',
+      file: 'blueprint.tsx',
+      title: 'Blueprint — Full Stack Job Search Planner',
+      description: 'An all-in-one productivity dashboard for full stack developers to land a job or freelance role in 2–4 weeks — bookmarks and notes by category, a daily streak tracker, live resource previews, Notion sync, and PWA-ready daily reminders.',
+      image: null,
+      firstLetter: 'B',
+      technologies: ['React', 'TypeScript', 'PWA', 'Notion API', 'IndexedDB'],
+      status: 'Completed',
+      role: 'Full Stack Developer',
+      category: 'Full Stack',
+      icon: ClipboardList,
+      challenges: 'Modelling a flexible bookmarks/notes/streaks data model that exports and imports cleanly as JSON, plus optional two-way Notion sync',
+      outcomes: 'A self-hostable job-search operating system with progress visualisation and daily accountability streaks',
+      github: 'https://github.com/TemiKayode/Blueprint',
+      demo: null
+    },
+    {
       id: 'cad',
+      file: 'cad.py',
       title: 'CAD — Collaborative Browser CAD Engine',
       description: 'A pure-Python, browser-based CAD engine that models geometry as CRDTs for real-time, offline-first collaboration. Peers can edit simultaneously — even fully disconnected — and merge conflict-free on reconnect, with a Time-Travel Merge panel that visualises exactly what changed on every branch.',
       image: null,
@@ -27,6 +97,7 @@ const Projects = () => {
     },
     {
       id: 'unichat',
+      file: 'unichat.ts',
       title: 'Unichat — Unified Messaging Platform',
       description: 'Production-ready customer messaging platform unifying Facebook Messenger, Instagram DMs, WhatsApp Business, and TikTok messages into a single real-time dashboard, with encrypted token storage and a full webhook ingestion pipeline.',
       image: null,
@@ -43,6 +114,7 @@ const Projects = () => {
     },
     {
       id: 'sentinelci',
+      file: 'sentinelci.go',
       title: 'SentinelCI — Unified Security Scanner',
       description: 'Runs Semgrep, Trivy, Gitleaks, Checkov, and Grype concurrently in CI, normalises findings into a common schema, and routes HIGH/CRITICAL issues to an LLM for exact code-level fix diffs — all within a 60-second, CI-friendly exit budget.',
       image: null,
@@ -59,6 +131,7 @@ const Projects = () => {
     },
     {
       id: 'infralens',
+      file: 'infralens.rs',
       title: 'InfraLens — Observability Platform',
       description: 'A horizontally scalable observability platform ingesting logs, metrics, and traces via OpenTelemetry into a custom columnar LSM storage engine, queryable with a SQL-like language and paired with an AI copilot for root-cause analysis.',
       image: null,
@@ -75,6 +148,7 @@ const Projects = () => {
     },
     {
       id: 'sec-rag',
+      file: 'sec_rag.py',
       title: 'SEC-RAG — Trustworthy Filings Q&A',
       description: "Retrieval-augmented Q&A over SEC 10-K/10-Q filings with span-level citations, machine-verified faithfulness checks, and graceful abstention when the filings don't support an answer.",
       image: null,
@@ -91,6 +165,7 @@ const Projects = () => {
     },
     {
       id: 'ghetto-lagos',
+      file: 'ghetto_lagos.gd',
       title: 'Ghetto Lagos — Narrative RPG',
       description: 'An open-world narrative RPG set across 10 seasons of Lagos life (2004–2014), built entirely in Godot 4.6 with procedural 3D geometry and no external art assets.',
       image: null,
@@ -107,6 +182,7 @@ const Projects = () => {
     },
     {
       id: 'africa-live-eye',
+      file: 'africa_live_eye.js',
       title: 'Africa Live Eye — Real-Time Satellite Monitor',
       description: 'Command-centre satellite monitoring platform for the African continent. Streams live fire hotspots (NASA FIRMS), real-time lightning strikes (Blitzortung WebSocket), M2.5+ earthquakes (USGS), cyclones (GDACS), aircraft positions (OpenSky), and GPM precipitation — all on an interactive Leaflet map with time animation, split-screen date comparison, analytics charts, polygon alert zones with browser notifications, and one-click PDF situation reports.',
       image: africaLiveEyeImg,
@@ -123,6 +199,7 @@ const Projects = () => {
     },
     {
       id: 'face-sentinel',
+      file: 'facesentinel.py',
       title: 'FaceSentinel – Biometric Auth Pipeline',
       description: 'Kafka-native consent-based face verification for high-security environments. ArcFace 1:1 verification, Qdrant vector search, three security tiers (STANDARD/ENHANCED/CRITICAL), HMAC-signed audit trail, GDPR right-to-be-forgotten, anomaly detection, and OpenTelemetry observability.',
       image: null,
@@ -139,6 +216,7 @@ const Projects = () => {
     },
     {
       id: 'harbinger',
+      file: 'harbinger.py',
       title: 'Harbinger – OSS Supply Chain Intelligence',
       description: 'Detects software supply chain attacks at the maintainer identity layer before malicious code reaches your CI pipeline. Monitors OSS maintainer trust signals across GitHub, npm, and PyPI to surface compromised or hijacked packages early.',
       image: null,
@@ -155,6 +233,7 @@ const Projects = () => {
     },
     {
       id: 'live-system-intelligence-graph',
+      file: 'live_graph.py',
       title: 'Live System Intelligence Graph',
       description: 'Maps production execution traces to AST nodes in real-time. Generates a signed Change Impact Certificate in under 60 seconds on every PR, bridging runtime behaviour and source code to catch breaking changes before they ship.',
       image: null,
@@ -171,6 +250,7 @@ const Projects = () => {
     },
     {
       id: 'paranoid-edition',
+      file: 'paranoid_edition.ps1',
       title: 'Paranoid Edition – Windows Privacy Toolkit',
       description: 'A single-script Windows privacy hardening tool that disables telemetry, reduces identity exposure, and locks down network privacy settings for security-conscious users and researchers.',
       image: null,
@@ -187,6 +267,7 @@ const Projects = () => {
     },
     {
       id: 'global-football-scouting',
+      file: 'scouting.py',
       title: 'Global Football Scouting Analytics Platform',
       description: 'Full-stack football intelligence tool covering 36 leagues and 20,000+ players with FBref-style per-90 statistics. Uses machine learning to rank transfer targets, surface hidden gems from lower leagues, and model squad health — all in a single dashboard.',
       image: null,
@@ -203,6 +284,7 @@ const Projects = () => {
     },
     {
       id: 'school-management-system',
+      file: 'school_ms.tsx',
       title: 'SchoolMS – School Management System',
       description: 'Full-stack school management platform with role-based dashboards for Admin, Teacher, Student, and Parent. Features attendance tracking, grade management, fee payments, timetables, and real-time notifications.',
       image: null,
@@ -219,6 +301,7 @@ const Projects = () => {
     },
     {
       id: 'football-pro',
+      file: 'football_pro.py',
       title: 'Football Pro – Match Prediction Dashboard',
       description: 'Advanced football analytics and match prediction dashboard using xG models, Poisson distribution, and real-time odds data. Live odds, Kelly staking, accumulator builder, and automated value-bet insights.',
       image: null,
@@ -235,6 +318,7 @@ const Projects = () => {
     },
     {
       id: 'ceo-finder',
+      file: 'ceo_finder.py',
       title: 'CEO Finder – AI-Powered Lead Tool',
       description: 'Automated CSV pipeline that enriches company lists with CEO names and contact information using Tavily AI search. One search per domain with resumable caching, deduplication, and strict name-cleaning.',
       image: null,
@@ -251,6 +335,7 @@ const Projects = () => {
     },
     {
       id: 'mars-place-hotel',
+      file: 'mars_hotel.tsx',
       title: 'Mars Place Hotel – Booking Platform',
       description: 'Full-featured hotel booking and management platform with room listings, availability calendar, reservation system, and admin dashboard for property management.',
       image: null,
@@ -267,6 +352,7 @@ const Projects = () => {
     },
     {
       id: 'crypto-prediction-tool',
+      file: 'crypto_bot.py',
       title: 'Crypto Prediction Tool – Automated Trading Bot',
       description: 'Streamlit-based crypto analytics dashboard with an integrated automated trading bot. Uses technical indicators and price action models to generate trade signals with real-time dashboard monitoring.',
       image: null,
@@ -283,22 +369,24 @@ const Projects = () => {
     },
     {
       id: 'orda-delivery',
-      title: 'OrdaDelivery – Local Food Delivery',
-      description: 'Local food delivery platform connecting restaurants with customers, featuring order tracking and payment integration.',
+      file: 'orda_delivery/',
+      title: 'OrdaDelivery – Multi-Vertical Delivery Platform for Nigeria',
+      description: 'A production-grade, multi-vertical on-demand delivery marketplace for Nigeria — restaurants, supermarkets, and pharmacies on one platform. A TypeScript monorepo: two Next.js web apps, three Expo/React Native mobile apps, a shared design-token library, and a version-controlled Supabase (Postgres + PostGIS) backend with a server-side dispatch state machine and Paystack payments.',
       image: ordaLogo,
       isLogo: true,
-      technologies: ['TypeScript', 'React', 'Node.js', 'MongoDB', 'Stripe', 'Google Maps API'],
+      technologies: ['TypeScript', 'Next.js 15', 'Expo / React Native', 'Supabase', 'PostgreSQL', 'PostGIS', 'Paystack', 'Turborepo'],
       status: 'Completed',
-      role: 'Mobile & Backend Developer',
+      role: 'Founder & Full Stack Engineer',
       category: 'Full Stack',
       icon: Truck,
-      challenges: 'Real-time order tracking and driver coordination',
-      outcomes: 'Facilitated 1000+ successful food deliveries',
-      github: 'https://github.com/TemiKayode/Orda',
-      demo: 'https://ordadelivery.com'
+      challenges: 'Server-enforced money integrity (commission validated per vendor, Paystack webhook idempotency) and a server-side dispatch state machine that offers a ready order to one scored, distance-ranked driver at a time with atomic accept/reject and expiry',
+      outcomes: 'Four connected roles — customer, vendor, driver, admin — on one real-time backend with geospatial dispatch and enforced payment integrity',
+      github: 'https://github.com/TemiKayode/OrdaDelivery',
+      demo: 'https://orda-web.vercel.app'
     },
     {
       id: 'turbo-software',
+      file: 'turbo_saas.tsx',
       title: 'Turbo Software – Full-Stack SaaS',
       description: 'A comprehensive full-stack SaaS application built with React, TypeScript, Supabase, and Stripe for modern businesses.',
       image: null,
@@ -315,6 +403,7 @@ const Projects = () => {
     },
     {
       id: 'turbo-chat',
+      file: 'turbo_chat.go',
       title: 'Turbo Chat – Real-time Platform',
       description: 'Real-time chat platform showcasing backend concurrency in Go, high-performance Rust microservice for file uploads, Next.js frontend, Docker/K8s deployment, and CI/CD via GitLab.',
       image: null,
@@ -331,6 +420,7 @@ const Projects = () => {
     },
     {
       id: 'wumikay-ventures',
+      file: 'wumikay.tsx',
       title: 'WumiKay Ventures – Order Management',
       description: 'A modern, secure order management system built with React, TypeScript, and Supabase for WumiKay Ventures beverage business.',
       image: null,
@@ -347,6 +437,7 @@ const Projects = () => {
     },
     {
       id: 'wallet-discovery',
+      file: 'wallet_discovery.py',
       title: 'Wallet Discovery – Blockchain Analytics Toolkit',
       description: 'A Python toolkit for blockchain analytics — clustering, labelling, and monitoring wallet activity across multiple chains for compliance and research use cases.',
       image: null,
@@ -389,10 +480,10 @@ const Projects = () => {
     <section id="projects" className="py-24 sm:py-32 bg-background relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-3xl mb-12">
-          <p className="section-eyebrow">Projects</p>
+          <p className="section-eyebrow">$ ls -la ./projects</p>
           <h2 className="section-title mb-6">A showcase of shipped, production work.</h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            From biometric security pipelines to full-stack platforms — {allProjects.length} projects,
+            From cross-venue trading engines to biometric security pipelines — {allProjects.length} projects,
             filterable by category.
           </p>
         </div>
@@ -403,40 +494,42 @@ const Projects = () => {
               <button
                 key={category}
                 onClick={() => setSelectedCategory(category)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-200 border ${
+                className={`px-3.5 py-1.5 rounded text-xs font-mono transition-colors duration-200 border ${
                   selectedCategory === category
                     ? 'bg-primary text-primary-foreground border-primary'
                     : 'bg-transparent text-muted-foreground border-border hover:border-primary/50 hover:text-foreground'
                 }`}
               >
-                {category}
+                --{category === 'All' ? 'all' : category.toLowerCase().replace(/\s+/g, '-')}
               </button>
             ))}
           </div>
 
           <div className="relative w-full md:w-72">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={18} />
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-primary font-mono text-sm select-none">$</span>
             <Input
               type="text"
-              placeholder="Search projects..."
+              placeholder="grep -i &quot;keyword&quot;"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 w-full"
+              className="pl-7 w-full font-mono text-sm"
             />
           </div>
         </div>
 
         <div className="grid md:grid-cols-2 gap-6 max-w-7xl mx-auto">
           {projectsToShow.map((project) => (
-            <div
+            <TerminalWindow
               key={project.id}
-              className="card-surface-hover group p-6 sm:p-7 flex flex-col justify-between"
+              title={project.file ?? `${project.id}/`}
+              className="group flex flex-col"
+              bodyClassName="p-6 sm:p-7 flex flex-col justify-between flex-1"
             >
               <div>
                 <div className="mb-6">
                   {project.image ? (
                     project.isLogo ? (
-                      <div className="w-28 h-28 mx-auto mb-4 rounded-2xl border border-border bg-muted/40 p-5 group-hover:border-primary/40 transition-colors duration-300">
+                      <div className="w-28 h-28 mx-auto mb-4 rounded-lg border border-border bg-muted/40 p-5 group-hover:border-primary/40 transition-colors duration-300">
                         <img
                           src={project.image}
                           alt={project.title}
@@ -447,26 +540,26 @@ const Projects = () => {
                         />
                       </div>
                     ) : (
-                      <div className="w-full h-52 mb-4 rounded-2xl border border-border bg-muted/40 overflow-hidden group-hover:border-primary/40 transition-colors duration-300">
+                      <div className="w-full h-52 mb-4 rounded-lg border border-border bg-muted/40 overflow-hidden group-hover:border-primary/40 transition-colors duration-300">
                         <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
                       </div>
                     )
                   ) : project.firstLetter ? (
-                    <div className="w-16 h-16 flex items-center justify-center text-2xl font-display text-primary bg-primary/10 rounded-2xl border border-border group-hover:border-primary/40 transition-colors duration-300">
+                    <div className="w-16 h-16 flex items-center justify-center text-2xl font-mono font-bold text-primary bg-primary/10 rounded-lg border border-border group-hover:border-primary/40 transition-colors duration-300">
                       {project.firstLetter}
                     </div>
                   ) : (
-                    <div className="w-16 h-16 flex items-center justify-center text-primary bg-primary/10 rounded-2xl border border-border group-hover:border-primary/40 transition-colors duration-300">
+                    <div className="w-16 h-16 flex items-center justify-center text-primary bg-primary/10 rounded-lg border border-border group-hover:border-primary/40 transition-colors duration-300">
                       {project.icon && <project.icon size={30} strokeWidth={1.5} />}
                     </div>
                   )}
                 </div>
 
                 <div className="mb-3">
-                  <h3 className="text-xl font-semibold text-foreground mb-1 group-hover:text-primary transition-colors">
+                  <h3 className="text-lg font-semibold text-foreground mb-1 group-hover:text-primary transition-colors">
                     {project.title}
                   </h3>
-                  <p className={`text-xs font-medium uppercase tracking-wide ${project.status === 'Completed' ? 'text-muted-foreground' : 'text-primary'}`}>
+                  <p className={`text-xs font-mono uppercase tracking-wide ${project.status === 'Completed' ? 'text-muted-foreground' : 'text-primary'}`}>
                     {project.status} · {project.role}
                   </p>
                 </div>
@@ -480,46 +573,46 @@ const Projects = () => {
                 </div>
                 {project.challenges && (
                   <p className="text-sm text-muted-foreground mb-2">
-                    <span className="text-foreground font-medium">Challenges: </span>{project.challenges}
+                    <span className="text-foreground font-mono text-xs">// challenges: </span>{project.challenges}
                   </p>
                 )}
                 {project.outcomes && (
                   <p className="text-sm text-muted-foreground">
-                    <span className="text-foreground font-medium">Outcomes: </span>{project.outcomes}
+                    <span className="text-foreground font-mono text-xs">// outcomes: </span>{project.outcomes}
                   </p>
                 )}
               </div>
               <div className="flex justify-end gap-3 mt-6">
                 {project.github && (
-                  <Button asChild variant="outline" size="sm">
+                  <Button asChild variant="outline" size="sm" className="font-mono">
                     <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} on GitHub`}>
-                      <Github size={16} className="mr-1.5" /> Code
+                      <Github size={16} className="mr-1.5" /> code
                     </a>
                   </Button>
                 )}
                 {project.demo && (
-                  <Button asChild size="sm">
+                  <Button asChild size="sm" className="font-mono">
                     <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={`View live demo of ${project.title}`}>
-                      Live Demo <ExternalLink size={16} className="ml-1.5" />
+                      demo <ExternalLink size={16} className="ml-1.5" />
                     </a>
                   </Button>
                 )}
               </div>
-            </div>
+            </TerminalWindow>
           ))}
         </div>
 
         {visibleProjects < filteredProjects.length && (
           <div className="text-center mt-12">
-            <Button onClick={handleLoadMore} size="lg" variant="outline">
-              Load More
+            <Button onClick={handleLoadMore} size="lg" variant="outline" className="font-mono">
+              $ load-more --count=4
             </Button>
           </div>
         )}
 
         {projectsToShow.length === 0 && (
-          <div className="text-center mt-12 text-muted-foreground">
-            <p>No projects found. Try adjusting your filters.</p>
+          <div className="text-center mt-12 text-muted-foreground font-mono text-sm">
+            <p>// no projects matched — try adjusting your filters</p>
           </div>
         )}
       </div>

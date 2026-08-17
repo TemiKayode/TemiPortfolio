@@ -1,5 +1,6 @@
 import React from 'react';
 import { Shield, Brain, Server, Code } from 'lucide-react';
+import TerminalWindow from './TerminalWindow';
 
 const coreSkills = [
   'Python', 'Kafka', 'Apache Flink', 'Qdrant', 'Docker', 'Kubernetes',
@@ -37,7 +38,7 @@ const About = () => {
     <section id="about" className="py-24 sm:py-32 bg-background relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-3xl mb-16">
-          <p className="section-eyebrow">About</p>
+          <p className="section-eyebrow">$ cat about.md</p>
           <h2 className="section-title mb-6">
             I build production systems that hold under real load.
           </h2>
@@ -51,63 +52,67 @@ const About = () => {
 
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           <div className="space-y-6">
-            <div className="flex gap-6 items-start">
-              <div className="w-28 h-32 sm:w-32 sm:h-36 rounded-2xl overflow-hidden border border-border flex-shrink-0">
-                <img
-                  src="/images/profile.jpg"
-                  alt="Temitayo Kayode"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div>
-                <p className="text-foreground font-semibold mb-1">Temitayo Kayode</p>
-                <p className="text-muted-foreground text-sm mb-3">
-                  Python Production Engineer — Real-Time Distributed Systems
+            <TerminalWindow title="about.md">
+              <div className="p-6 space-y-6">
+                <div className="flex gap-6 items-start">
+                  <div className="w-28 h-32 sm:w-32 sm:h-36 rounded-lg overflow-hidden border border-border flex-shrink-0">
+                    <img
+                      src="/images/profile.jpg"
+                      alt="Temitayo Kayode"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div>
+                    <p className="text-foreground font-semibold mb-1">Temitayo Kayode</p>
+                    <p className="text-muted-foreground text-sm mb-3">
+                      Python Production Engineer — Real-Time Distributed Systems
+                    </p>
+                    <p className="font-mono text-muted-foreground text-xs leading-relaxed">
+                      <span className="text-primary">location:</span> New York / Osun, Nigeria<br />
+                      <span className="text-primary">relocation:</span> ready<br />
+                      <span className="text-primary">remote:</span> worldwide
+                    </p>
+                  </div>
+                </div>
+
+                <p className="text-foreground leading-relaxed text-sm sm:text-base">
+                  I build production-grade Python backend systems that sit at the intersection of
+                  machine learning, security, and distributed data pipelines — Kafka-native
+                  biometric authentication, OSS supply chain attack detection, and real-time ML
+                  analytics platforms.
                 </p>
-                <p className="text-muted-foreground text-sm">
-                  Relocation ready · New York / Osun, Nigeria · Open to remote roles worldwide
+
+                <p className="text-foreground leading-relaxed text-sm sm:text-base">
+                  I've shipped full products end-to-end: Kafka consumers and vector databases,
+                  Kubernetes deployments with KEDA autoscaling, and the React frontends that sit on
+                  top.
                 </p>
               </div>
-            </div>
+            </TerminalWindow>
 
-            <div className="card-surface p-6">
-              <p className="text-foreground leading-relaxed">
-                I build production-grade Python backend systems that sit at the intersection of
-                machine learning, security, and distributed data pipelines — Kafka-native
-                biometric authentication, OSS supply chain attack detection, and real-time ML
-                analytics platforms.
-              </p>
-            </div>
-
-            <div className="card-surface p-6">
-              <p className="text-foreground leading-relaxed">
-                I've shipped full products end-to-end: Kafka consumers and vector databases,
-                Kubernetes deployments with KEDA autoscaling, and the React frontends that sit on
-                top.
-              </p>
-            </div>
-
-            <div className="card-surface p-6">
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground mb-4">
-                Technical Skills
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {coreSkills.map((skill) => (
-                  <span key={skill} className="tech-tag">
-                    {skill}
-                  </span>
-                ))}
+            <TerminalWindow title="skills.json">
+              <div className="p-6">
+                <p className="font-mono text-xs text-muted-foreground mb-4">
+                  $ jq '.core_skills[]' skills.json
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {coreSkills.map((skill) => (
+                    <span key={skill} className="tech-tag">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
+            </TerminalWindow>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {highlights.map((highlight) => (
               <div key={highlight.title} className="card-surface-hover p-6">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                   <highlight.icon size={22} className="text-primary" />
                 </div>
-                <h3 className="font-semibold text-foreground mb-2">{highlight.title}</h3>
+                <h3 className="font-mono font-semibold text-foreground mb-2 text-sm">{highlight.title}</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
                   {highlight.description}
                 </p>

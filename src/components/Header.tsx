@@ -3,10 +3,10 @@ import { Menu, X, Github, Linkedin, Mail } from 'lucide-react';
 import { ModeToggle } from './mode-toggle';
 
 const navItems = [
-  { href: '#about', label: 'About' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#contact', label: 'Contact' },
+  { href: '#about', label: './about' },
+  { href: '#experience', label: './experience' },
+  { href: '#projects', label: './projects' },
+  { href: '#contact', label: './contact' },
 ];
 
 const socialLinks = [
@@ -20,36 +20,34 @@ const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 60);
+    const handleScroll = () => setIsScrolled(window.scrollY > 40);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const textColor = isScrolled ? 'text-foreground' : 'text-white';
-
   return (
     <header
-      className={`fixed top-0 w-full z-50 transition-colors duration-300 ${
-        isScrolled ? 'bg-background/90 backdrop-blur-md border-b border-border' : 'bg-transparent'
+      className={`fixed top-0 w-full z-50 border-b transition-colors duration-300 ${
+        isScrolled ? 'bg-background/90 backdrop-blur-md border-border' : 'bg-background/60 backdrop-blur-sm border-transparent'
       }`}
     >
-      <nav className="container mx-auto px-6 py-4">
+      <nav className="container mx-auto px-6 py-3.5">
         <div className="flex items-center justify-between">
           <a
             href="#"
-            className={`font-display uppercase text-lg tracking-tight transition-opacity duration-300 ${textColor} ${
-              isScrolled ? 'opacity-100' : 'opacity-0 pointer-events-none'
-            }`}
+            className="font-mono text-sm text-foreground flex items-center gap-1.5"
           >
-            Temitayo Kayode
+            <span className="text-primary">temi@portfolio</span>
+            <span className="text-muted-foreground">:~$</span>
+            <span className="cursor-caret" aria-hidden="true" />
           </a>
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-7">
             {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className={`text-sm font-medium transition-colors hover:text-primary ${textColor}`}
+                className="font-mono text-sm text-muted-foreground transition-colors hover:text-primary"
               >
                 {item.label}
               </a>
@@ -64,20 +62,16 @@ const Header = () => {
                 target={social.href.startsWith('http') ? '_blank' : undefined}
                 rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                 aria-label={social.label}
-                className={`rounded-full p-2 border transition-colors hover:border-primary hover:text-primary ${
-                  isScrolled ? 'border-border text-foreground' : 'border-white/40 text-white'
-                }`}
+                className="rounded border border-border text-foreground p-2 transition-colors hover:border-primary hover:text-primary"
               >
-                <social.icon size={18} />
+                <social.icon size={17} />
               </a>
             ))}
             <ModeToggle />
           </div>
 
           <button
-            className={`md:hidden rounded-full p-2 border ${
-              isScrolled ? 'border-border text-foreground' : 'border-white/40 text-white'
-            }`}
+            className="md:hidden rounded border border-border text-foreground p-2"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -92,7 +86,7 @@ const Header = () => {
                 <a
                   key={item.href}
                   href={item.href}
-                  className="block text-foreground font-medium hover:text-primary transition-colors"
+                  className="block font-mono text-sm text-foreground hover:text-primary transition-colors"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {item.label}
@@ -106,7 +100,7 @@ const Header = () => {
                     target={social.href.startsWith('http') ? '_blank' : undefined}
                     rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                     aria-label={social.label}
-                    className="rounded-full p-2 border border-border text-foreground hover:border-primary hover:text-primary transition-colors"
+                    className="rounded border border-border text-foreground p-2 hover:border-primary hover:text-primary transition-colors"
                   >
                     <social.icon size={18} />
                   </a>

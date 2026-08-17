@@ -5,17 +5,20 @@
 **Live site:** [temitayoportfolio.netlify.app](https://temitayoportfolio.netlify.app/)
 
 The personal portfolio of **Temitayo Kayode**, a Python Production Engineer specializing in
-event-driven, real-time distributed systems. The site is a single-page React application built
-around a full-viewport, animated project carousel, followed by an about section, a professional
-experience timeline, a filterable project grid, and a working contact form.
+event-driven, real-time distributed systems. The site is a single-page React application styled
+as a terminal/TUI — command-bar navigation, a boot-sequence hero, and windowed project cards —
+built around a project carousel, an about section, a professional experience timeline (styled as
+a git log), a filterable project grid, and a working contact form.
 
 ## Features
 
-- **Project carousel hero** — a full-viewport, full-bleed carousel that crossfades between
-  featured projects (background color, imagery, blur, and scale all animate together), with
-  keyboard-free arrow navigation and a link that always points at the currently centered project
-- **Modern dark UI** — Anton display type paired with Inter body text, a warm accent color, and
-  a light/dark theme toggle
+- **Terminal-styled hero** — a boot-sequence typewriter intro followed by a project carousel
+  framed inside terminal window chrome, crossfading between featured projects with arrow
+  navigation and a link that always points at the currently centered project
+- **Terminal/TUI UI** — JetBrains Mono for chrome, headings, and labels; IBM Plex Sans for body
+  text; a phosphor-green primary accent with an amber secondary; reusable `TerminalWindow` chrome
+  (3-dot bar + title) wrapping key panels; and a light/dark theme toggle (dark defaults to a
+  near-black terminal, light to a "paper terminal" theme)
 - **Filterable, searchable project grid** — filter by category (Full Stack, Backend, Security,
   Frontend) or search by keyword across 20+ shipped projects
 - **Professional experience timeline** — chronological work history with per-role tech stacks
@@ -76,10 +79,11 @@ TemiPortfolio/
 │   │   └── hero/                # SVG visuals used in the hero carousel
 │   ├── components/
 │   │   ├── ui/                  # shadcn/ui primitives
-│   │   ├── Header.tsx
-│   │   ├── Hero.tsx             # Project carousel
+│   │   ├── TerminalWindow.tsx   # Reusable terminal chrome (3-dot bar + title)
+│   │   ├── Header.tsx           # Command-bar nav
+│   │   ├── Hero.tsx             # Boot sequence + project carousel
 │   │   ├── About.tsx
-│   │   ├── Experience.tsx
+│   │   ├── Experience.tsx       # Git-log-styled timeline
 │   │   ├── Projects.tsx         # Filterable/searchable project grid
 │   │   ├── Contact.tsx          # EmailJS contact form
 │   │   └── Footer.tsx

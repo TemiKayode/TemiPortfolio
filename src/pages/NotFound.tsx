@@ -13,11 +13,12 @@ const NotFound = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center px-6">
-        <h1 className="font-display text-6xl text-foreground mb-4">404</h1>
-        <p className="text-lg text-muted-foreground mb-6">This page doesn't exist.</p>
-        <a href="/" className="text-primary hover:underline font-medium">
-          Return to Home
+      <div className="text-center px-6 font-mono">
+        <p className="text-sm text-muted-foreground mb-4">$ cd {location.pathname}</p>
+        <h1 className="text-6xl text-destructive mb-4">404</h1>
+        <p className="text-muted-foreground mb-6">bash: no such route in this filesystem</p>
+        <a href="/" className="text-primary hover:underline">
+          $ cd ~
         </a>
       </div>
     </div>

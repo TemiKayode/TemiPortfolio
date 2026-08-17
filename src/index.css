@@ -4,72 +4,73 @@
 @tailwind utilities;
 
 /* ══════════════════════════════════════════════════════════════════
-   Modern portfolio design system — dark-first, warm amber accent,
-   Anton for display headlines, Inter for everything else.
+   Terminal / TUI-inspired design system — dark-first, phosphor-green
+   accent with an amber secondary, JetBrains Mono for chrome/headings,
+   IBM Plex Sans for body copy.
    ══════════════════════════════════════════════════════════════════ */
 
 @layer base {
   :root,
   .dark {
-    --background: 240 6% 6%;
-    --foreground: 40 20% 96%;
+    --background: 222 26% 7%;
+    --foreground: 210 24% 90%;
 
-    --card: 240 6% 9%;
-    --card-foreground: 40 20% 96%;
+    --card: 222 22% 10%;
+    --card-foreground: 210 24% 90%;
 
-    --popover: 240 6% 9%;
-    --popover-foreground: 40 20% 96%;
+    --popover: 222 22% 10%;
+    --popover-foreground: 210 24% 90%;
 
-    --primary: 24 90% 55%;
-    --primary-foreground: 20 40% 8%;
+    --primary: 142 66% 58%;
+    --primary-foreground: 222 26% 7%;
 
-    --secondary: 240 5% 14%;
-    --secondary-foreground: 40 15% 92%;
+    --secondary: 222 16% 16%;
+    --secondary-foreground: 210 20% 88%;
 
-    --muted: 240 5% 14%;
-    --muted-foreground: 240 5% 64%;
+    --muted: 222 16% 14%;
+    --muted-foreground: 215 14% 60%;
 
-    --accent: 24 90% 55%;
-    --accent-foreground: 20 40% 8%;
+    --accent: 38 90% 58%;
+    --accent-foreground: 222 26% 7%;
 
-    --destructive: 0 72% 51%;
+    --destructive: 0 72% 62%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 240 6% 18%;
-    --input: 240 6% 16%;
-    --ring: 24 90% 55%;
+    --border: 222 16% 20%;
+    --input: 222 16% 16%;
+    --ring: 142 66% 58%;
 
-    --radius: 0.9rem;
+    --radius: 0.5rem;
   }
 
   .light {
-    --background: 40 33% 98%;
-    --foreground: 240 8% 10%;
+    --background: 40 30% 97%;
+    --foreground: 222 22% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 240 8% 10%;
+    --card-foreground: 222 22% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 240 8% 10%;
+    --popover-foreground: 222 22% 12%;
 
-    --primary: 24 85% 48%;
+    --primary: 152 65% 28%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 240 5% 95%;
-    --secondary-foreground: 240 8% 15%;
+    --secondary: 40 20% 92%;
+    --secondary-foreground: 222 20% 15%;
 
-    --muted: 240 5% 95%;
-    --muted-foreground: 240 5% 40%;
+    --muted: 40 20% 92%;
+    --muted-foreground: 222 10% 40%;
 
-    --accent: 24 85% 48%;
+    --accent: 32 85% 36%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 72% 45%;
+    --destructive: 0 70% 45%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 240 10% 88%;
-    --input: 240 10% 90%;
-    --ring: 24 85% 48%;
+    --border: 40 15% 85%;
+    --input: 40 15% 88%;
+    --ring: 152 65% 28%;
   }
 }
 
@@ -85,38 +86,88 @@
   html {
     scroll-behavior: smooth;
   }
+
+  ::selection {
+    background-color: hsl(var(--primary) / 0.32);
+    color: hsl(var(--foreground));
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
 }
 
 @layer components {
   .section-title {
-    @apply font-display uppercase tracking-tight text-foreground;
-    font-size: clamp(2.25rem, 5vw, 3.75rem);
-    line-height: 1.05;
+    @apply font-mono font-bold tracking-tight text-foreground;
+    font-size: clamp(1.85rem, 4.2vw, 3.15rem);
+    line-height: 1.15;
   }
 
   .section-eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-4;
+    @apply inline-flex items-center gap-2 font-mono text-xs sm:text-sm text-primary mb-4;
+  }
+
+  .prompt::before {
+    content: '$ ';
+    @apply text-muted-foreground;
   }
 
   .card-surface {
-    @apply bg-card border border-border rounded-2xl transition-colors duration-300;
+    @apply bg-card border border-border rounded-lg transition-colors duration-300;
   }
 
   .card-surface-hover {
-    @apply card-surface hover:border-primary/40;
+    @apply card-surface hover:border-primary/50;
   }
 
   .tech-tag {
-    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-muted text-muted-foreground border border-border;
+    @apply inline-flex items-center px-2.5 py-1 rounded text-xs font-mono text-muted-foreground bg-muted border border-border before:content-['#'] before:mr-0.5 before:text-primary/70;
+  }
+
+  .terminal-chrome {
+    @apply flex items-center gap-2 px-3.5 py-2.5 border-b border-border bg-muted/50;
+  }
+
+  .terminal-dot {
+    @apply w-2.5 h-2.5 rounded-full;
   }
 
   .grain-overlay {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     background-size: 200px 200px;
+  }
+
+  .scanlines {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      hsl(0 0% 100% / 0.035) 0px,
+      hsl(0 0% 100% / 0.035) 1px,
+      transparent 1px,
+      transparent 3px
+    );
   }
 
   .animate-fade-in {
     animation: fadeIn 0.8s ease-out forwards;
+  }
+
+  .cursor-caret {
+    @apply inline-block w-[0.55em] h-[1em] bg-primary translate-y-[0.15em] animate-caret-blink;
   }
 }
 
@@ -128,5 +179,12 @@
   100% {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-caret-blink {
+    animation: none;
+    opacity: 1;
   }
 }

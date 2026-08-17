@@ -4,6 +4,7 @@ import { Calendar, ExternalLink } from 'lucide-react';
 const experiences = [
   {
     id: 'orda',
+    hash: 'a3f9c21',
     title: 'Python Production Engineer (Founder)',
     company: 'Orda Enterprise',
     period: 'Sep 2025 – Present',
@@ -15,6 +16,7 @@ const experiences = [
   },
   {
     id: 'freelance',
+    hash: '7d1e8b4',
     title: 'Python Backend & ML Engineer',
     company: 'Freelance — Production Systems',
     period: '2022 – Present',
@@ -42,6 +44,7 @@ const experiences = [
   },
   {
     id: 'woods-air',
+    hash: '5c02f6a',
     title: 'Product Owner / Full Stack Developer',
     company: 'Woods Air Movement, UK (On-site)',
     period: 'Nov 2024 – Jun 2025',
@@ -53,6 +56,7 @@ const experiences = [
   },
   {
     id: 'hoope',
+    hash: '9b4a017',
     title: 'Full Stack Developer',
     company: 'Hoope, Nigeria',
     period: 'Jun 2024 – Nov 2024',
@@ -63,6 +67,7 @@ const experiences = [
   },
   {
     id: 'security-contract',
+    hash: 'e61d3c8',
     title: 'Security Engineer (Contract)',
     company: 'Remote',
     period: 'Jun 2022 – Nov 2023',
@@ -73,6 +78,7 @@ const experiences = [
   },
   {
     id: 'mechanical',
+    hash: '2f88a55',
     title: 'Mechanical Engineer / Junior Developer',
     company: 'Loladeji & Sons, Nigeria',
     period: 'Nov 2020 – May 2022',
@@ -88,7 +94,7 @@ const Experience = () => {
     <section id="experience" className="py-24 sm:py-32 bg-secondary/30 relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-3xl mb-16">
-          <p className="section-eyebrow">Experience</p>
+          <p className="section-eyebrow">$ git log --oneline --all</p>
           <h2 className="section-title mb-6">Five years, one throughline: own it end-to-end.</h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
             From mechanical engineering to Python production systems — architecture, deployment,
@@ -98,21 +104,24 @@ const Experience = () => {
 
         <div className="max-w-4xl mx-auto">
           <div className="relative">
-            <div className="absolute left-4 top-2 bottom-2 w-px bg-border hidden md:block" />
+            <div className="absolute left-4 top-2 bottom-2 w-px bg-border hidden md:block" style={{ backgroundImage: 'linear-gradient(to bottom, hsl(var(--border)) 60%, transparent 0%)', backgroundSize: '1px 8px' }} />
 
             <div className="space-y-8">
               {experiences.map((exp) => (
                 <div key={exp.id} className="relative">
-                  <div className="absolute left-2.5 top-8 w-3 h-3 rounded-full bg-primary hidden md:block" />
+                  <div className="absolute left-2.5 top-8 w-3 h-3 rounded-sm rotate-45 bg-primary hidden md:block" />
 
                   <div className="card-surface md:ml-16 p-6 sm:p-8">
+                    <p className="font-mono text-xs text-muted-foreground mb-3">
+                      commit <span className="text-primary">{exp.hash}</span>
+                    </p>
                     <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4 gap-2">
                       <div>
                         <h3 className="text-xl font-semibold text-foreground">{exp.title}</h3>
-                        <p className="text-primary font-medium text-sm">{exp.company}</p>
+                        <p className="text-primary font-mono text-sm">{exp.company}</p>
                       </div>
-                      <div className="flex items-center text-muted-foreground text-sm">
-                        <Calendar size={15} className="mr-1.5" />
+                      <div className="flex items-center text-muted-foreground font-mono text-xs">
+                        <Calendar size={14} className="mr-1.5" />
                         {exp.period}
                       </div>
                     </div>
@@ -133,7 +142,7 @@ const Experience = () => {
                               href={project.href}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 text-foreground font-medium text-sm hover:text-primary transition-colors"
+                              className="inline-flex items-center gap-1.5 text-foreground font-mono font-medium text-sm hover:text-primary transition-colors"
                             >
                               {project.name}
                               <ExternalLink size={13} />
