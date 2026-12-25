@@ -4,8 +4,7 @@
 
 **Live site:** [temitayoportfolio.netlify.app](https://temitayoportfolio.netlify.app/)
 
-The personal portfolio of **Temitayo Kayode**, a Python Production Engineer specializing in
-event-driven, real-time distributed systems. The site is a single-page React application styled
+The personal portfolio of **Temitayo Kayode**, a Full-Stack Developer building web and mobile products end to end. The site is a single-page React application styled
 as a terminal/TUI — command-bar navigation, a boot-sequence hero, and windowed project cards —
 built around a project carousel, an about section, a professional experience timeline (styled as
 a git log), a filterable project grid, and a working contact form.

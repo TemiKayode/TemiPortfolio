@@ -54,7 +54,7 @@ const EASE = 'cubic-bezier(0.4, 0, 0.2, 1)';
 
 const BOOT_SCRIPT = [
   { cmd: true, text: 'whoami' },
-  { cmd: false, text: 'temitayo_kayode — python production engineer, 5+ yrs' },
+  { cmd: false, text: 'temitayo_kayode — full-stack developer, 5+ yrs' },
   { cmd: true, text: './init --modules=backend,ml,security,infra' },
   { cmd: false, text: '[ok] kafka   [ok] kubernetes   [ok] ml-pipelines   [ok] observability' },
   { cmd: true, text: './run portfolio.sh' },
@@ -199,7 +199,7 @@ const Hero = () => {
 
             <div className="animate-fade-in" style={{ animationDelay: '150ms', animationFillMode: 'backwards' }}>
               <p className="section-eyebrow">
-                <span className="text-muted-foreground">~/</span>Python Production Engineer
+                <span className="text-muted-foreground">~/</span>Full-Stack Developer
               </p>
               <h1 className="font-mono font-extrabold uppercase tracking-tight text-foreground mb-5" style={{ fontSize: 'clamp(2.25rem, 6vw, 4rem)', lineHeight: 1.05 }}>
                 Temitayo<br />Kayode<span className="text-primary">_</span>

@@ -3,9 +3,9 @@ import { Shield, Brain, Server, Code } from 'lucide-react';
 import TerminalWindow from './TerminalWindow';
 
 const coreSkills = [
-  'Python', 'Kafka', 'Apache Flink', 'Qdrant', 'Docker', 'Kubernetes',
+  'TypeScript', 'Python', 'Kafka', 'Apache Flink', 'Qdrant', 'Docker', 'Kubernetes',
   'KEDA Autoscaling', 'ArcFace / InsightFace', 'Machine Learning', 'OpenTelemetry',
-  'Go', 'Rust', 'TypeScript', 'PostgreSQL', 'Redis', 'MongoDB', 'TimescaleDB',
+  'Go', 'Rust', 'PostgreSQL', 'Redis', 'MongoDB', 'TimescaleDB',
   'FastAPI', 'React / Next.js', 'Node.js', 'AWS / Azure / GCP',
   'GitHub Actions', 'GitLab CI/CD', 'Avro / Schema Registry',
 ];
@@ -43,7 +43,7 @@ const About = () => {
             I build production systems that hold under real load.
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Python engineer with 5+ years building and owning event-driven systems where
+            Full-stack developer with 5+ years building and owning event-driven systems where
             correctness, latency, and reliability are non-negotiable. A background in mechanical
             engineering instils a failure-mode-aware, constraints-first approach — I think in edge
             cases and production failure before frameworks.
@@ -65,7 +65,7 @@ const About = () => {
                   <div>
                     <p className="text-foreground font-semibold mb-1">Temitayo Kayode</p>
                     <p className="text-muted-foreground text-sm mb-3">
-                      Python Production Engineer — Real-Time Distributed Systems
+                      Full-Stack Developer — Web, Mobile and Backend
                     </p>
                     <p className="font-mono text-muted-foreground text-xs leading-relaxed">
                       <span className="text-primary">location:</span> New York / Osun, Nigeria<br />
@@ -76,7 +76,7 @@ const About = () => {
                 </div>
 
                 <p className="text-foreground leading-relaxed text-sm sm:text-base">
-                  I build production-grade Python backend systems that sit at the intersection of
+                  I build TypeScript products and Python backend systems that sit at the intersection of
                   machine learning, security, and distributed data pipelines — Kafka-native
                   biometric authentication, OSS supply chain attack detection, and real-time ML
                   analytics platforms.

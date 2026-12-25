@@ -5,14 +5,14 @@ const experiences = [
   {
     id: 'orda',
     hash: 'a3f9c21',
-    title: 'Python Production Engineer (Founder)',
+    title: 'Founder and Full-Stack Engineer',
     company: 'Orda Enterprise',
     period: 'Sep 2025 – Present',
     bullets: [
-      'Architected and own production stack for OrdaDelivery — event-driven order management platform handling concurrent lifecycle state transitions across restaurant, driver, and customer roles with real-time state propagation and zero race conditions.',
+      'Architected and own production stack for OrdaDelivery — event-driven order management platform handling concurrent lifecycle state transitions across restaurant, driver, and customer roles with real-time state propagation.',
       'Built production observability layer with structured logging, error tracking, and zero-downtime deployment pipeline.',
     ],
-    technologies: ['Python', 'Event-Driven Architecture', 'Observability', 'CI/CD'],
+    technologies: ['TypeScript', 'React Native', 'Next.js', 'Supabase', 'CI/CD'],
   },
   {
     id: 'freelance',
@@ -97,7 +97,7 @@ const Experience = () => {
           <p className="section-eyebrow">$ git log --oneline --all</p>
           <h2 className="section-title mb-6">Five years, one throughline: own it end-to-end.</h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            From mechanical engineering to Python production systems — architecture, deployment,
+            From mechanical engineering to full-stack software — architecture, deployment,
             observability, and incident response, at every layer of the stack.
           </p>
         </div>

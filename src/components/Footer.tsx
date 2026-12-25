@@ -24,7 +24,7 @@ const Footer = () => {
               <span className="cursor-caret" aria-hidden="true" />
             </h3>
             <p className="text-muted-foreground leading-relaxed text-sm max-w-xs">
-              Python Production Engineer building event-driven, real-time distributed systems.
+              Full-Stack Developer building web and mobile products end to end.
             </p>
           </div>
 
