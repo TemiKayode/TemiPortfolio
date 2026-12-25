@@ -68,8 +68,7 @@ const About = () => {
                       Full-Stack Developer — Web, Mobile and Backend
                     </p>
                     <p className="font-mono text-muted-foreground text-xs leading-relaxed">
-                      <span className="text-primary">location:</span> New York / Osun, Nigeria<br />
-                      <span className="text-primary">relocation:</span> ready<br />
+                      <span className="text-primary">location:</span> Moving to Lowestoft, UK, January 2027<br />
                       <span className="text-primary">remote:</span> worldwide
                     </p>
                   </div>
